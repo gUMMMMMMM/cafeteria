@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafetería Campus — Pide sin hacer fila</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CABECERA Y NAVEGACIÓN PRINCIPAL -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-icon" aria-hidden="true">☕</span>
+        <span class="brand-name">Cafetería <strong>Campus</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li>
+            <a href="#menu">
+              <span class="nav-icon" aria-hidden="true">🍽️</span>
+              <span class="nav-text">Menú</span>
+            </a>
+          </li>
+          <li class="only-mobile">
+            <a href="#mi-pedido">
+              <span class="nav-icon" aria-hidden="true">🛒</span>
+              <span class="nav-text">Carrito <span class="badge cart-count">2</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="#mis-pedidos">
+              <span class="nav-icon" aria-hidden="true">🧾</span>
+              <span class="nav-text">Pedidos</span>
+            </a>
+          </li>
+          <li class="only-mobile">
+            <a href="#acceso">
+              <span class="nav-icon" aria-hidden="true">👤</span>
+              <span class="nav-text">Perfil</span>
+            </a>
+          </li>
+          <li class="hide-mobile"><a href="#como-funciona">Cómo funciona</a></li>
+          <li class="hide-mobile"><a href="#panel-cafeteria" class="nav-staff">Panel cafetería</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#mi-pedido" class="btn btn-outline" aria-label="Ver carrito de pedido">
+          Mi pedido <span class="badge cart-count">2</span>
+        </a>
+        <a href="#acceso" class="btn btn-primary">Ingresar</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. INICIO (LANDING) -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill">Servicio universitario rápido</span>
+          <h1>Tu menú universitario listo antes de salir de clase.</h1>
+          <p>Reserva tu almuerzo del día, elige tu hora exacta de recojo y paga con Yape o tarjeta sin perder tu descanso en filas.</p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary btn-lg">Ver menú de hoy</a>
+            <a href="#como-funciona" class="btn btn-ghost btn-lg">Cómo funciona</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Horario continuo</dt>
+              <dd><time datetime="07:30">07:30</time> – <time datetime="20:00">20:00</time></dd>
+            </div>
+            <div>
+              <dt>Recojo express</dt>
+              <dd>Menos de <time datetime="PT2M">2 min</time></dd>
+            </div>
+            <div>
+              <dt>Pagos digitales</dt>
+              <dd>Yape / Tarjeta</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-highlight" aria-label="Menú ejecutivo destacado">
+          <div class="highlight-card">
+            <span class="tag-live">Disponible hoy</span>
+            <h2>Combo Universitario</h2>
+            <p>Entrada + Plato de fondo + Refresco natural del día.</p>
+            <div class="highlight-price">
+              <span class="currency">S/</span> 12.50
+            </div>
+            <a href="#menu" class="btn btn-primary btn-block">Armar mi combo</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. MENÚ DEL DÍA -->
+    <section id="menu" class="section">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <h2>Menú del día</h2>
+            <p>Selecciona tus platos y revisa el stock actualizado en tiempo real.</p>
+          </div>
+
+          <!-- Filtros locales -->
+          <div class="menu-filters" role="group" aria-label="Filtrar categorías del menú">
+            <input type="radio" name="categoria" id="cat-todos" checked>
+            <label for="cat-todos">Todos</label>
+
+            <input type="radio" name="categoria" id="cat-entradas">
+            <label for="cat-entradas">Entradas</label>
+
+            <input type="radio" name="categoria" id="cat-fondos">
+            <label for="cat-fondos">Fondos</label>
+
+            <input type="radio" name="categoria" id="cat-bebidas">
+            <label for="cat-bebidas">Bebidas</label>
+          </div>
+        </header>
+
+        <!-- Detalle del plato (precio, stock) -->
+        <div class="menu-grid">
+          <!-- Plato 1 -->
+          <article class="dish-card" data-category="entradas">
+            <div class="dish-media">
+              <span class="dish-cat">Entrada</span>
+              <span class="stock-badge stock-ok">Stock: 18 disp.</span>
+            </div>
+            <div class="dish-body">
+              <h3>Causa Limeña de Pollo</h3>
+              <p>Papa amarilla prensada con ají amarillo, relleno de pollo deshilachado y palta.</p>
+              <div class="dish-footer">
+                <span class="price">S/ 4.50</span>
+                <button type="button" class="btn btn-secondary" aria-label="Agregar Causa Limeña de Pollo al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plato 2 -->
+          <article class="dish-card" data-category="fondos">
+            <div class="dish-media">
+              <span class="dish-cat">Fondo</span>
+              <span class="stock-badge stock-low">Últimos 4</span>
+            </div>
+            <div class="dish-body">
+              <h3>Lomo Saltado Clásico</h3>
+              <p>Trozos de res salteados al wok con cebolla, tomate, papas fritas y arroz blanco.</p>
+              <div class="dish-footer">
+                <span class="price">S/ 11.00</span>
+                <button type="button" class="btn btn-secondary" aria-label="Agregar Lomo Saltado Clásico al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plato 3 -->
+          <article class="dish-card" data-category="fondos">
+            <div class="dish-media">
+              <span class="dish-cat">Fondo</span>
+              <span class="stock-badge stock-ok">Stock: 24 disp.</span>
+            </div>
+            <div class="dish-body">
+              <h3>Ají de Gallina</h3>
+              <p>Pechuga deshilachada en crema de ají amarillo con papa sancochada, huevo y aceituna.</p>
+              <div class="dish-footer">
+                <span class="price">S/ 9.50</span>
+                <button type="button" class="btn btn-secondary" aria-label="Agregar Ají de Gallina al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plato 4 -->
+          <article class="dish-card" data-category="bebidas">
+            <div class="dish-media">
+              <span class="dish-cat">Bebida</span>
+              <span class="stock-badge stock-ok">Stock: 35 disp.</span>
+            </div>
+            <div class="dish-body">
+              <h3>Chicha Morada Helada (500 ml)</h3>
+              <p>Preparada con maíz morado, piña, canela, clavo y un toque de limón fresco.</p>
+              <div class="dish-footer">
+                <span class="price">S/ 3.00</span>
+                <button type="button" class="btn btn-secondary" aria-label="Agregar Chicha Morada Helada al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plato 5 -->
+          <article class="dish-card" data-category="entradas">
+            <div class="dish-media">
+              <span class="dish-cat">Entrada</span>
+              <span class="stock-badge stock-out">Agotado</span>
+            </div>
+            <div class="dish-body">
+              <h3>Papa a la Huancaína</h3>
+              <p>Rodajas de papa blanca bañadas en salsa cremosa de queso fresco y ají amarillo.</p>
+              <div class="dish-footer">
+                <span class="price">S/ 4.50</span>
+                <button type="button" class="btn btn-disabled" disabled>Sin stock</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plato 6 -->
+          <article class="dish-card" data-category="bebidas">
+            <div class="dish-media">
+              <span class="dish-cat">Bebida</span>
+              <span class="stock-badge stock-ok">Stock: 20 disp.</span>
+            </div>
+            <div class="dish-body">
+              <h3>Maracuyá Natural</h3>
+              <p>Jugo refrescante de pulpa de maracuyá endulzado ligeramente.</p>
+              <div class="dish-footer">
+                <span class="price">S/ 3.50</span>
+                <button type="button" class="btn btn-secondary" aria-label="Agregar Maracuyá Natural al carrito">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MI PEDIDO (Carrito, Horario, Pago, Confirmación QR) -->
+    <section id="mi-pedido" class="section section-alt">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <h2>Mi pedido</h2>
+            <p>Completa tu carrito, selecciona tu ventana de recojo y obtén tu código QR.</p>
+          </div>
+        </header>
+
+        <div class="checkout-layout">
+          <!-- Columna izquierda: Carrito + Horario + Pago -->
+          <form class="checkout-flow" action="#confirmacion-qr">
+            <!-- Subsección: Carrito -->
+            <fieldset class="card">
+              <legend>1. Carrito</legend>
+              <ul class="cart-list">
+                <li class="cart-item">
+                  <div>
+                    <strong>Lomo Saltado Clásico</strong>
+                    <span>1 unid. × S/ 11.00</span>
+                  </div>
+                  <div class="cart-controls">
+                    <span class="item-subtotal">S/ 11.00</span>
+                  </div>
+                </li>
+                <li class="cart-item">
+                  <div>
+                    <strong>Chicha Morada Helada (500 ml)</strong>
+                    <span>1 unid. × S/ 3.00</span>
+                  </div>
+                  <div class="cart-controls">
+                    <span class="item-subtotal">S/ 3.00</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="cart-total">
+                <span>Total a pagar</span>
+                <strong>S/ 14.00</strong>
+              </div>
+            </fieldset>
+
+            <!-- Subsección: Elegir horario de recojo -->
+            <fieldset class="card">
+              <legend>2. Elegir horario de recojo</legend>
+              <p class="field-hint">Selecciona el bloque en el que pasarás por barra express:</p>
+              <div class="slot-grid">
+                <label class="slot-option">
+                  <input type="radio" name="horario" value="12:30" checked>
+                  <span><time datetime="12:30">12:30</time> – <time datetime="12:45">12:45</time></span>
+                </label>
+                <label class="slot-option">
+                  <input type="radio" name="horario" value="13:00">
+                  <span><time datetime="13:00">13:00</time> – <time datetime="13:15">13:15</time></span>
+                </label>
+                <label class="slot-option">
+                  <input type="radio" name="horario" value="13:30">
+                  <span><time datetime="13:30">13:30</time> – <time datetime="13:45">13:45</time></span>
+                </label>
+                <label class="slot-option">
+                  <input type="radio" name="horario" value="14:00">
+                  <span><time datetime="14:00">14:00</time> – <time datetime="14:15">14:15</time></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Subsección: Pago (Yape o tarjeta) -->
+            <fieldset class="card">
+              <legend>3. Método de pago</legend>
+              <div class="payment-options">
+                <label class="payment-card">
+                  <input type="radio" name="metodo_pago" value="yape" checked>
+                  <div>
+                    <strong>Yape</strong>
+                    <span>Pago instantáneo al 987 654 321 (Cafetería Campus)</span>
+                  </div>
+                </label>
+
+                <label class="payment-card">
+                  <input type="radio" name="metodo_pago" value="tarjeta">
+                  <div>
+                    <strong>Tarjeta de débito o crédito</strong>
+                    <span>Visa, Mastercard o American Express</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="payment-extra">
+                <label for="codigo-operacion">N.º de operación Yape o últimos 4 dígitos</label>
+                <input type="text" id="codigo-operacion" name="codigo_operacion" inputmode="numeric" autocomplete="off" placeholder="Ej. 482910" required>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg">Confirmar y generar QR</button>
+            </fieldset>
+          </form>
+
+          <!-- Subsección: Confirmación con código QR -->
+          <aside id="confirmacion-qr" class="card qr-panel" aria-live="polite">
+            <span class="pill pill-success">Pedido confirmado #CC-1048</span>
+            <h3>Tu código QR de recojo</h3>
+            <p>Muestra este código en la ventana de entrega rápida en tu horario elegido.</p>
+
+            <!-- Código QR vectorial nativo SVG -->
+            <div class="qr-box" role="img" aria-label="Código QR de pedido CC-1048">
+              <svg viewBox="0 0 100 100" width="180" height="180" aria-hidden="true">
+                <rect width="100" height="100" fill="#ffffff"/>
+                <rect x="8" y="8" width="26" height="26" fill="none" stroke="#1c1917" stroke-width="5"/>
+                <rect x="15" y="15" width="12" height="12" fill="#1c1917"/>
+                <rect x="66" y="8" width="26" height="26" fill="none" stroke="#1c1917" stroke-width="5"/>
+                <rect x="73" y="15" width="12" height="12" fill="#1c1917"/>
+                <rect x="8" y="66" width="26" height="26" fill="none" stroke="#1c1917" stroke-width="5"/>
+                <rect x="15" y="73" width="12" height="12" fill="#1c1917"/>
+                <path d="M44 10h8v8h-8zm0 16h14v8H44zm-34 18h12v12H10zm20 4h16v8H30zm24-4h12v16H54zm22 4h16v8H76zM42 64h14v12H42zm22 6h10v22H64zm16 8h12v14H80z" fill="#1c1917"/>
+              </svg>
+            </div>
+
+            <dl class="qr-details">
+              <div>
+                <dt>Recojo:</dt>
+                <dd>Hoy, <time datetime="12:30">12:30</time> – <time datetime="12:45">12:45</time></dd>
+              </div>
+              <div>
+                <dt>Estado:</dt>
+                <dd>En preparación</dd>
+              </div>
+              <div>
+                <dt>Total pagado:</dt>
+                <dd>S/ 14.00 (Yape)</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MIS PEDIDOS (HISTORIAL) -->
+    <section id="mis-pedidos" class="section">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <h2>Mis pedidos</h2>
+            <p>Consulta tu historial reciente y vuelve a pedir tus favoritos en un clic.</p>
+          </div>
+        </header>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <caption class="sr-only">Historial de pedidos recientes del usuario</caption>
+            <thead>
+              <tr>
+                <th scope="col">Código</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Detalle</th>
+                <th scope="col">Total</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>#CC-1048</strong></td>
+                <td>Hoy, <time datetime="12:30">12:30</time></td>
+                <td>Lomo Saltado + Chicha Morada</td>
+                <td>S/ 14.00</td>
+                <td><span class="status status-prep">En preparación</span></td>
+                <td><a href="#confirmacion-qr" class="link">Ver QR</a></td>
+              </tr>
+              <tr>
+                <td><strong>#CC-0992</strong></td>
+                <td>Ayer, <time datetime="13:15">13:15</time></td>
+                <td>Ají de Gallina + Maracuyá</td>
+                <td>S/ 13.00</td>
+                <td><span class="status status-done">Entregado</span></td>
+                <td><a href="#mi-pedido" class="link">Repetir</a></td>
+              </tr>
+              <tr>
+                <td><strong>#CC-0941</strong></td>
+                <td><time datetime="2026-12-05T12:45">05 Dic, 12:45</time></td>
+                <td>Causa Limeña + Lomo Saltado</td>
+                <td>S/ 15.50</td>
+                <td><span class="status status-done">Entregado</span></td>
+                <td><a href="#mi-pedido" class="link">Repetir</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CÓMO FUNCIONA -->
+    <section id="como-funciona" class="section section-alt">
+      <div class="container">
+        <header class="section-header center">
+          <h2>Cómo funciona</h2>
+          <p>Cuatro pasos simples para aprovechar al máximo tu tiempo entre clases.</p>
+        </header>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Explora el menú</h3>
+            <p>Filtra entradas, fondos y bebidas disponibles con stock en vivo.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Elige tu horario</h3>
+            <p>Reserva la franja horaria exacta en la que saldrás de tu aula.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Paga sin efectivo</h3>
+            <p>Cancela rápido con Yape o tarjeta desde tu celular o laptop.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">4</span>
+            <h3>Escanea y recoge</h3>
+            <p>Presenta tu código QR en barra express y retira tu bandeja al instante.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. INGRESAR / REGISTRARSE -->
+    <section id="acceso" class="section">
+      <div class="container">
+        <header class="section-header center">
+          <h2>Ingresar / Registrarse</h2>
+          <p>Usa tu correo institucional para guardar tus pedidos y recibir notificaciones de recojo.</p>
+        </header>
+
+        <div class="auth-grid">
+          <form class="card auth-form" action="#mis-pedidos">
+            <h3>Iniciar sesión</h3>
+            <label for="login-email">Correo institucional</label>
+            <input type="email" id="login-email" name="login_email" autocomplete="email" placeholder="estudiante@campus.edu.pe" required>
+
+            <label for="login-pass">Contraseña</label>
+            <input type="password" id="login-pass" name="login_password" autocomplete="current-password" placeholder="••••••••" required>
+
+            <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+          </form>
+
+          <form class="card auth-form" action="#menu">
+            <h3>Crear cuenta nueva</h3>
+            <label for="reg-name">Nombre completo</label>
+            <input type="text" id="reg-name" name="reg_name" autocomplete="name" placeholder="Valeria Mendoza" required>
+
+            <label for="reg-email">Correo institucional</label>
+            <input type="email" id="reg-email" name="reg_email" autocomplete="email" placeholder="codigo@campus.edu.pe" required>
+
+            <label for="reg-pass">Contraseña</label>
+            <input type="password" id="reg-pass" name="reg_password" autocomplete="new-password" placeholder="Mínimo 8 caracteres" required>
+
+            <button type="submit" class="btn btn-secondary btn-block">Registrarme</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PANEL DE CAFETERÍA (Pedidos entrantes + Stock del día) -->
+    <section id="panel-cafeteria" class="section section-staff">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <span class="pill">Vista operativa — Personal</span>
+            <h2>Panel de cafetería</h2>
+            <p>Gestión en tiempo real de pedidos entrantes y disponibilidad de platos.</p>
+          </div>
+        </header>
+
+        <div class="staff-grid">
+          <!-- Pedidos entrantes -->
+          <div class="card">
+            <h3>Pedidos entrantes</h3>
+            <ul class="incoming-list">
+              <li class="incoming-item">
+                <div>
+                  <strong>#CC-1048 · Recojo <time datetime="12:30">12:30</time></strong>
+                  <p>1× Lomo Saltado, 1× Chicha Morada (Yape)</p>
+                </div>
+                <span class="status status-prep">Preparando</span>
+              </li>
+              <li class="incoming-item">
+                <div>
+                  <strong>#CC-1049 · Recojo <time datetime="12:30">12:30</time></strong>
+                  <p>2× Ají de Gallina, 2× Maracuyá (Tarjeta)</p>
+                </div>
+                <span class="status status-new">Nuevo</span>
+              </li>
+              <li class="incoming-item">
+                <div>
+                  <strong>#CC-1050 · Recojo <time datetime="13:00">13:00</time></strong>
+                  <p>1× Causa Limeña, 1× Lomo Saltado (Yape)</p>
+                </div>
+                <span class="status status-ready">Listo para QR</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Stock del día -->
+          <div class="card">
+            <h3>Stock del día</h3>
+            <div class="table-wrapper table-wrapper-flat">
+              <table class="data-table compact">
+                <caption class="sr-only">Control de unidades disponibles por plato</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Plato</th>
+                    <th scope="col">Categoría</th>
+                    <th scope="col">Disponible</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Causa Limeña de Pollo</td>
+                    <td>Entrada</td>
+                    <td><input type="number" value="18" min="0" aria-label="Stock Causa Limeña de Pollo"></td>
+                  </tr>
+                  <tr>
+                    <td>Lomo Saltado Clásico</td>
+                    <td>Fondo</td>
+                    <td><input type="number" value="4" min="0" aria-label="Stock Lomo Saltado Clásico"></td>
+                  </tr>
+                  <tr>
+                    <td>Ají de Gallina</td>
+                    <td>Fondo</td>
+                    <td><input type="number" value="24" min="0" aria-label="Stock Ají de Gallina"></td>
+                  </tr>
+                  <tr>
+                    <td>Papa a la Huancaína</td>
+                    <td>Entrada</td>
+                    <td><input type="number" value="0" min="0" aria-label="Stock Papa a la Huancaína"></td>
+                  </tr>
+                  <tr>
+                    <td>Chicha Morada (500 ml)</td>
+                    <td>Bebida</td>
+                    <td><input type="number" value="35" min="0" aria-label="Stock Chicha Morada"></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="footer-brand">☕ Cafetería Campus</strong>
+        <address class="footer-address">
+          Pabellón Central, Primer Nivel · Campus Universitario.<br>
+          <a href="mailto:cafeteria@campus.edu.pe">cafeteria@campus.edu.pe</a>
+        </address>
+      </div>
+      <div>
+        <h4>Accesos directos</h4>
+        <ul>
+          <li><a href="#menu">Menú del día</a></li>
+          <li><a href="#mi-pedido">Mi pedido</a></li>
+          <li><a href="#mis-pedidos">Historial</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Atención</h4>
+        <p>Lunes a sábado: <time datetime="07:30">07:30</time> a <time datetime="20:00">20:00</time> hrs</p>
+        <p>Soporte Yape / Pedidos en barra express</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
